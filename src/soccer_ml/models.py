@@ -10,9 +10,6 @@ from sklearn.ensemble import RandomForestClassifier
 
 @dataclass
 class ShotOutcomeLogReg:
-    """
-    Simple wrapper around logistic regression for shot outcome.
-    """
 
     C: float = 1.0
     max_iter: int = 1000
@@ -40,9 +37,6 @@ class ShotOutcomeLogReg:
 
 @dataclass
 class ShotOutcomeRandomForest:
-    """
-    Simple wrapper around RandomForestClassifier for shot outcome.
-    """
 
     n_estimators: int = 200
     max_depth: Optional[int] = None

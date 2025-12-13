@@ -3,12 +3,11 @@ from pathlib import Path
 
 import pandas as pd
 
-# Add src/ to path so we can import soccer_ml
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SRC_PATH = PROJECT_ROOT / "src"
 sys.path.append(str(SRC_PATH))
 
-from soccer_ml.preprocessing import basic_feature_engineering  # noqa: E402
+from soccer_ml.preprocessing import basic_feature_engineering
 
 
 def test_basic_feature_engineering_shapes():

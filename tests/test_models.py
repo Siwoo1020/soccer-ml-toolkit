@@ -7,8 +7,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SRC_PATH = PROJECT_ROOT / "src"
 sys.path.append(str(SRC_PATH))
 
-from soccer_ml.models import ShotOutcomeLogReg, ShotOutcomeRandomForest  # noqa: E402
-from soccer_ml.evaluation import evaluate_classification  # noqa: E402
+from soccer_ml.models import ShotOutcomeLogReg, ShotOutcomeRandomForest
+from soccer_ml.evaluation import evaluate_classification
 
 
 def make_dummy_data(n: int = 40):

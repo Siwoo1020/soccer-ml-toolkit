@@ -6,18 +6,7 @@ import pandas as pd
 
 
 def basic_feature_engineering(df: pd.DataFrame) -> Tuple[pd.DataFrame, pd.Series]:
-    """
-    Simple feature engineering for shot outcome prediction.
 
-    Uses numeric features:
-    - shot_distance
-    - shot_angle
-    - x
-    - y
-
-    Target:
-    - is_goal (0/1)
-    """
     df = df.copy()
 
     if "is_goal" not in df.columns:

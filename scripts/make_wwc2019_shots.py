@@ -8,9 +8,7 @@ from statsbombpy import sb
 
 
 def get_wwc2019_comp_ids() -> Tuple[int, int]:
-    """
-    Find the competition_id and season_id for the 2019 Women's World Cup.
-    """
+    
     comps = sb.competitions()
     mask = (comps["competition_name"] == "Women's World Cup") & (
         comps["season_name"] == "2019"
@@ -20,10 +18,7 @@ def get_wwc2019_comp_ids() -> Tuple[int, int]:
 
 
 def compute_distance_angle(location):
-    """
-    StatsBomb pitch: 120 x 80. Assume goal center at (120, 40).
-    location is [x, y]. Returns (distance, angle_degrees).
-    """
+    
     if not isinstance(location, (list, tuple)) or len(location) < 2:
         return None, None
 
@@ -36,11 +31,7 @@ def compute_distance_angle(location):
 
 
 def extract_outcome_value(shot_row: pd.Series, shots_df: pd.DataFrame):
-    """
-    Try several possible outcome columns and formats and return a string like 'Goal'
-    if we can find one, otherwise None.
-    """
-    # any column whose name contains 'outcome'
+    
     outcome_cols = [c for c in shots_df.columns if "outcome" in c]
 
     for col in ["shot_outcome_name", "shot_outcome", "outcome_name", "outcome"]:
@@ -50,7 +41,6 @@ def extract_outcome_value(shot_row: pd.Series, shots_df: pd.DataFrame):
                 return val.get("name")
             return val
 
-    # fall back to the first 'outcome' column, if any
     if outcome_cols:
         val = shot_row.get(outcome_cols[0], None)
         if isinstance(val, dict):
@@ -61,9 +51,7 @@ def extract_outcome_value(shot_row: pd.Series, shots_df: pd.DataFrame):
 
 
 def collect_shots() -> pd.DataFrame:
-    """
-    Use statsbombpy.events(..., split=True) and take the 'shots' table directly.
-    """
+    
     comp_id, season_id = get_wwc2019_comp_ids()
     matches = sb.matches(competition_id=comp_id, season_id=season_id)
 
@@ -84,7 +72,6 @@ def collect_shots() -> pd.DataFrame:
             dist, ang = compute_distance_angle(loc)
 
             outcome_str = extract_outcome_value(s, shots)
-            # Anything containing "Goal" counts as a goal
             is_goal = 1 if isinstance(outcome_str, str) and "Goal" in outcome_str else 0
 
             row = {

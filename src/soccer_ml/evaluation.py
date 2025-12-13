@@ -17,9 +17,7 @@ def evaluate_classification(
     y_pred: np.ndarray,
     y_proba: np.ndarray | None = None,
 ) -> Dict[str, float]:
-    """
-    Compute basic binary classification metrics.
-    """
+    
     metrics: Dict[str, float] = {
         "accuracy": float(accuracy_score(y_true, y_pred)),
         "precision": float(precision_score(y_true, y_pred, zero_division=0)),
